@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Aqua Saviors — Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-center">
+  <div class="card login-card">
+    <div class="card-top">
+      <div class="logo-circle">💧</div>
+      <h1>Aqua Saviors</h1>
+      <p class="muted">Smart Water-Borne Disease Prevention Platform</p>
+    </div>
+
+    <form id="loginForm" class="card-body">
+      <label>Aadhar Number</label>
+      <input id="aadhar" maxlength="12" placeholder="Enter 12-digit Aadhar" />
+
+      <label>Email</label>
+      <input id="email" type="email" placeholder="you@example.com" />
+
+      <button type="submit" class="btn primary">Sign In</button>
+      <p class="muted small">By signing in you accept Terms & Privacy.</p>
+    </form>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    // login logic (simple)
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const a = document.getElementById('aadhar').value.trim();
+      const em = document.getElementById('email').value.trim();
+      if (a.length !== 12) { alert('Enter a 12-digit Aadhar'); return; }
+      if (!em) { alert('Enter email'); return; }
+      sessionStorage.setItem('loggedIn', '1');
+      // store small profile
+      sessionStorage.setItem('profile', JSON.stringify({name: em.split('@')[0].toUpperCase()}));
+      location.href = 'home.html';
+    });
+  </script>
+</body>
+</html>

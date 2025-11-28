@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Aqua Saviors — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- Aqua Background -->
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background-color: #03396C;   /* 🔵 Same Blue Background as Sidebar */
+      background-attachment: fixed;
+    }
+  </style>
+
+  <!-- Leaflet Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Main UI CSS -->
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo-small">💧</span><span>Aqua Saviors</span></div>
+      <nav>
+        <a href="index.html">🏠 Home</a>
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="report.html">📝 Report</a>
+    <a href="analysis.html">📌 Analysis</a>
+    <a href="guidance.html">💡 Guidance</a>
+    <a class="active" href="connect.html">🔗 Connect</a>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="btn ghost" id="logoutBtn">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2>Dashboard Overview</h2>
+        <div class="profile" id="profileName"></div>
+      </header>
+
+      <!-- Stats Cards -->
+      <section class="cards-row">
+        <div class="card stat-card red">
+          <div class="card-title">Active Hotspots</div>
+          <div class="card-number" id="hotspots">7</div>
+        </div>
+
+        <div class="card stat-card blue">
+          <div class="card-title">New Reports</div>
+          <div class="card-number" id="reportsCount">142</div>
+        </div>
+
+        <div class="card stat-card green">
+          <div class="card-title">Trust Score</div>
+          <div class="card-number" id="trust">87%</div>
+        </div>
+
+        <div class="card stat-card purple">
+          <div class="card-title">Areas Monitored</div>
+          <div class="card-number" id="areas">32</div>
+        </div>
+      </section>
+
+      <!-- Map -->
+      <section class="card map-card">
+        <div class="card-title">Real-Time Risk Map</div>
+        <div id="map" style="height:420px;"></div>
+      </section>
+
+      <!-- Bottom Section -->
+      <section class="card split">
+        <div style="flex:1; padding-right:12px;">
+          <h4>Recent Reports</h4>
+          <div id="recentList" class="recent-list"></div>
+        </div>
+
+        <div style="width:360px;">
+          <h4>Trends</h4>
+          <canvas id="trendChart" height="200"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+
+  <script>
+    // Auth check
+    if (!sessionStorage.getItem('loggedIn')) location.href='index.html';
+
+    // Profile name
+    const prof = JSON.parse(sessionStorage.getItem('profile')||'{}');
+    document.getElementById('profileName').textContent = prof.name || 'USER';
+
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      sessionStorage.clear();
+      location.href='index.html';
+    });
+
+    // Sample data
+    const cityRiskData = [
+      { city: "Dharavi, Mumbai", lat:19.045, lng:72.856, risk:'High', reports:12, time:'35 minutes ago' },
+      { city: "Andheri East, Mumbai", lat:19.119, lng:72.846, risk:'Medium', reports:8, time:'1 hour ago' },
+      { city: "Kurla West, Mumbai", lat:19.072, lng:72.881, risk:'Medium', reports:5, time:'2 hours ago' },
+      { city: "Bandra, Mumbai", lat:19.054, lng:72.840, risk:'Low', reports:2, time:'3 hours ago' }
+    ];
+
+    // Recent reports
+    const recentList = document.getElementById('recentList');
+    cityRiskData.forEach(d=>{
+      const el = document.createElement('div');
+      el.className='recent-item';
+      el.innerHTML = `<strong>${d.city}</strong> <span class="tag ${d.risk.toLowerCase()}">${d.risk}</span>
+                      <div class="muted">${d.reports} reports · ${d.time}</div>`;
+      recentList.appendChild(el);
+    });
+
+    // Map
+    const map = L.map('map').setView([19.0760,72.8777],11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+
+    const colorMap = { High:'red', Medium:'orange', Low:'green' };
+    cityRiskData.forEach(d=>{
+      L.circle([d.lat,d.lng], {
+        color: colorMap[d.risk],
+        fillColor: colorMap[d.risk],
+        fillOpacity: 0.6,
+        radius: 900
+      }).addTo(map).bindPopup(`<b>${d.city}</b><br>${d.reports} reports<br>Risk: ${d.risk}`);
+      L.marker([d.lat,d.lng]).addTo(map);
+    });
+
+    // Trends chart
+    const ctx = document.getElementById('trendChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label:'Reports',
+          data:[12,18,8,22,16,24,14],
+          borderColor:'#007bff',
+          tension:0.3,
+          fill:false
+        }]
+      },
+      options:{ responsive:true, plugins:{legend:{display:false}} }
+    });
+  </script>
+</body>
+</html>

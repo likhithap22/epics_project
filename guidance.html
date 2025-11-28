@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Guidance</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo-small">💧</span><span>Aqua Saviors</span></div>
+      <nav>
+        <a href="index.html">🏠 Home</a>
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="report.html">📝 Report</a>
+    <a href="analysis.html">📌 Analysis</a>
+    <a href="guidance.html">💡 Guidance</a>
+    <a class="active" href="connect.html">🔗 Connect</a>
+      </nav>
+      <div class="sidebar-foot"><button class="btn ghost" id="logoutBtn">Logout</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><h2>Guidance & Tips</h2></header>
+      <section class="card">
+        <h3>Prevention Tips</h3>
+        <ul>
+          <li>Boil drinking water or use filtration.</li>
+          <li>Wash hands frequently with soap.</li>
+          <li>Avoid open drainage and stagnant water.</li>
+          <li>Seek medical help for severe symptoms.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script> if (!sessionStorage.getItem('loggedIn')) location.href='index.html'; document.getElementById('logoutBtn').addEventListener('click', ()=>{ sessionStorage.clear(); location.href='index.html'; }); </script>
+</body>
+</html>

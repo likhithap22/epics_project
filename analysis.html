@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Analysis • Aqua Saviors</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- Aqua Background -->
+<style>
+  body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: linear-gradient(135deg, #9ee7ff, #c8f3ff, #ffffff);
+    background-attachment: fixed;
+  }
+
+  /* Glass Cards */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0, 75, 140, 0.15);
+    margin-bottom: 20px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 75, 140, 0.25);
+  }
+
+  /* Topbar */
+  .topbar h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #074f78;
+  }
+
+  /* Chart spacing fix */
+  canvas {
+    max-width: 100%;
+  }
+
+  /* Sidebar shadow */
+  .sidebar {
+    box-shadow: 4px 0 18px rgba(0, 58, 112, 0.12);
+  }
+
+  /* Active link highlight */
+  .nav-link.active {
+    background: #009dff;
+    color: white;
+    box-shadow: 0 3px 10px rgba(0,150,255,0.35);
+  }
+</style>
+
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo-small">💧</span><span>Aqua Saviors</span></div>
+      <nav>
+        <a href="index.html">🏠 Home</a>
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="report.html">📝 Report</a>
+    <a href="analysis.html">📌 Analysis</a>
+    <a href="guidance.html">💡 Guidance</a>
+    <a class="active" href="connect.html">🔗 Connect</a>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="btn ghost" id="logoutBtn">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><h2>AI Statistical Analysis</h2></header>
+
+      <!-- Pie Chart -->
+      <section class="glass-card">
+        <h3 style="margin-bottom:10px; color:#005f8f;">Risk Distribution</h3>
+        <canvas id="pieChart" height="160"></canvas>
+      </section>
+
+      <!-- Bar Chart -->
+      <section class="glass-card">
+        <h3 style="margin-bottom:10px; color:#005f8f;">Weekly Report Growth</h3>
+        <canvas id="barChart" height="150"></canvas>
+      </section>
+    </main>
+  </div>
+
+<script>
+  if (!sessionStorage.getItem('loggedIn')) location.href='index.html';
+  document.getElementById('logoutBtn').addEventListener('click', ()=>{
+    sessionStorage.clear();
+    location.href='index.html';
+  });
+
+  // Pie Chart
+  const pie = new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {
+      labels:['High','Medium','Low'],
+      datasets:[{
+        data:[30,50,20],
+        backgroundColor:['#ff5c5c','#ffb833','#2ecc71'],
+        hoverOffset:10,
+        borderWidth:2,
+        borderColor:"#ffffff"
+      }]
+    },
+    options:{
+      plugins:{legend:{position:'bottom'}}
+    }
+  });
+
+  // Bar Chart
+  const bar = new Chart(document.getElementById('barChart'), {
+    type:'bar',
+    data:{
+      labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets:[{
+        label:'Reports',
+        data:[10,18,12,22,14,30,20],
+        backgroundColor:'#009dff',
+        borderRadius:6
+      }]
+    },
+    options:{
+      scales:{y:{beginAtZero:true}},
+      plugins:{legend:{display:false}}
+    }
+  });
+</script>
+</body>
+</html>

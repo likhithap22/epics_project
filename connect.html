@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect – Aqua Saviors</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f8ff;
+        display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        background: #ffffff;
+        height: 100vh;
+        padding-top: 20px;
+        border-right: 1px solid #dcdcdc;
+        position: fixed;
+    }
+
+    .sidebar h2 {
+        text-align: center;
+        color: #0056d6;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 14px 25px;
+        text-decoration: none;
+        color: #000;
+        font-size: 18px;
+        border-left: 4px solid transparent;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+        background: #e6f0ff;
+        border-left: 4px solid #0056d6;
+        color: #0056d6;
+    }
+
+    /* Main */
+    .main-content {
+        margin-left: 260px;
+        padding: 30px;
+        width: calc(100% - 260px);
+    }
+
+    h1 { color: #0056d6; }
+
+    .contact-container {
+        display: flex;
+        gap: 40px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    #contactForm {
+        width: 55%;
+        min-width: 300px;
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    #contactForm input, #contactForm textarea {
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    #contactForm button {
+        background: #0056d6;
+        color: #fff;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #contactForm button:hover {
+        background: #003f9c;
+    }
+
+    .connect-info {
+        width: 35%;
+        min-width: 260px;
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    #status {
+        margin-top: 15px;
+        font-size: 18px;
+        color: green;
+        font-weight: bold;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Aqua Saviors</h2>
+    <a href="index.html">🏠 Home</a>
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="report.html">📝 Report</a>
+    <a href="analysis.html">📌 Analysis</a>
+    <a href="guidance.html">💡 Guidance</a>
+    <a class="active" href="connect.html">🔗 Connect</a>
+</div>
+
+<!-- Page Content -->
+<div class="main-content">
+    <h1>Connect With Us</h1>
+    <p>Have questions or feedback? Feel free to reach out — we are here to help.</p>
+
+    <div class="contact-container">
+        <form id="contactForm">
+            <label>Your Name</label>
+            <input type="text" id="name" required>
+
+            <label>Your Email</label>
+            <input type="email" id="email" required>
+
+            <label>Message</label>
+            <textarea id="message" rows="6" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <div class="connect-info">
+            <h3>📩 Contact Details</h3>
+            <p><strong>Email:</strong> support@aquasaviors.org</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Address:</strong> Mumbai, Maharashtra, India</p>
+        </div>
+    </div>
+
+    <p id="status"></p>
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("status").innerHTML = "Sending...";
+  setTimeout(() => {
+    document.getElementById("status").innerHTML = "✔ Message Sent Successfully!";
+    document.getElementById("contactForm").reset();
+  }, 1000);
+});
+</script>
+
+</body>
+</html>

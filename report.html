@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>Report</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo-small">💧</span><span>Aqua Saviors</span></div>
+      <nav>
+        <a href="index.html">🏠 Home</a>
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="report.html">📝 Report</a>
+    <a href="analysis.html">📌 Analysis</a>
+    <a href="guidance.html">💡 Guidance</a>
+    <a class="active" href="connect.html">🔗 Connect</a>
+      </nav>
+      <div class="sidebar-foot"><button class="btn ghost" id="logoutBtn">Logout</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><h2>Report Symptoms / Outbreak</h2></header>
+
+      <section class="card">
+        <form id="reportForm">
+          <label>Location (City / Area)</label>
+          <input id="loc" required placeholder="e.g., Andheri East, Mumbai"/>
+          <label>Type of Symptom</label>
+          <input id="sym" required placeholder="Diarrhea / Vomiting / Fever"/>
+          <label>Severity</label>
+          <select id="sev"><option>Low</option><option>Medium</option><option>High</option></select>
+          <label>Notes (optional)</label>
+          <textarea id="notes" rows="4"></textarea>
+          <button class="btn primary" type="submit">Submit Report</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    if (!sessionStorage.getItem('loggedIn')) location.href='index.html';
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{ sessionStorage.clear(); location.href='index.html'; });
+
+    document.getElementById('reportForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Report submitted — thank you! (Demo mode)');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
